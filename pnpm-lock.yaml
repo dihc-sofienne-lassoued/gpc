@@ -87,12 +87,18 @@ importers:
       '@gpc-cli/api':
         specifier: workspace:*
         version: link:../api
+      '@gpc-cli/auth':
+        specifier: workspace:@dihc-sofienne-lassoued/gpc-auth@*
+        version: link:../auth
       '@gpc-cli/config':
         specifier: workspace:*
         version: link:../config
       '@gpc-cli/core':
         specifier: workspace:*
         version: link:../core
+      '@gpc-cli/plugin-ci':
+        specifier: workspace:*
+        version: link:../../plugins/plugin-ci
       '@gpc-cli/plugin-sdk':
         specifier: workspace:*
         version: link:../plugin-sdk
@@ -127,6 +133,9 @@ importers:
       '@gpc-cli/api':
         specifier: workspace:*
         version: link:../api
+      '@gpc-cli/auth':
+        specifier: workspace:@dihc-sofienne-lassoued/gpc-auth@*
+        version: link:../auth
       '@gpc-cli/config':
         specifier: workspace:*
         version: link:../config
@@ -149,6 +158,37 @@ importers:
       '@types/yauzl':
         specifier: ^3.4.0
         version: 3.4.0
+
+  packages/gpc:
+    dependencies:
+      '@ai-sdk/anthropic':
+        specifier: ^3.0.0
+        version: 3.0.81(zod@4.3.6)
+      '@ai-sdk/google':
+        specifier: ^3.0.0
+        version: 3.0.80(zod@4.3.6)
+      '@ai-sdk/openai':
+        specifier: ^3.0.0
+        version: 3.0.68(zod@4.3.6)
+      ai:
+        specifier: ^6.0.0
+        version: 6.0.197(zod@4.3.6)
+      commander:
+        specifier: ^14.0.3
+        version: 14.0.3
+      google-auth-library:
+        specifier: ^10.9.0
+        version: 10.9.0
+      protobufjs:
+        specifier: ^8.6.5
+        version: 8.7.1
+      yauzl:
+        specifier: ^3.4.0
+        version: 3.4.0
+    optionalDependencies:
+      undici:
+        specifier: ^6.28.1
+        version: 6.29.1
 
   packages/plugin-sdk: {}
 
@@ -2461,6 +2501,10 @@ packages:
 
   undici-types@7.19.2:
     resolution: {integrity: sha512-qYVnV5OEm2AW8cJMCpdV20CDyaN3g0AjDlOGf1OW4iaDEx8MwdtChUp4zu4H0VP3nDRF/8RKWH+IPp9uW0YGZg==}
+
+  undici@6.29.1:
+    resolution: {integrity: sha512-EvRlUt/QqAEvXdQeRMYUfwOQsfzpDztykrG2owGEE/rBOBoYv9uF39ZzsNDh4lTFHhTr2XOZjKkYgueD12ZmGA==}
+    engines: {node: '>=18.17'}
 
   unist-util-is@6.0.1:
     resolution: {integrity: sha512-LsiILbtBETkDz8I9p1dQ0uyRUWuaQzd/cuEeS1hoRSyW5E5XGmTzlwY1OrNzzakGowI9Dr/I8HVaw4hTtnxy8g==}
@@ -4864,6 +4908,9 @@ snapshots:
   ufo@1.6.3: {}
 
   undici-types@7.19.2: {}
+
+  undici@6.29.1:
+    optional: true
 
   unist-util-is@6.0.1:
     dependencies:

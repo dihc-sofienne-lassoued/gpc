@@ -1,3 +1,4 @@
+
 // Named exports only. No default export.
 
 import { mkdir, writeFile, stat } from "node:fs/promises";
@@ -129,7 +130,7 @@ jobs:
         run: ./gradlew bundleRelease
 
       - name: Install GPC
-        run: npm install -g @gpc-cli/cli --ignore-scripts
+        run: npm install -g @dihc-sofienne-lassoued/gpc --ignore-scripts
 
       - name: Preflight compliance check
         run: gpc preflight app/build/outputs/bundle/release/app-release.aab --fail-on error
@@ -169,14 +170,14 @@ preflight:
   stage: preflight
   image: node:20
   script:
-    - npm install -g @gpc-cli/cli --ignore-scripts
+    - npm install -g @dihc-sofienne-lassoued/gpc --ignore-scripts
     - gpc preflight app/build/outputs/bundle/release/app-release.aab --fail-on error --json
 
 release:
   stage: release
   image: node:20
   script:
-    - npm install -g @gpc-cli/cli --ignore-scripts
+    - npm install -g @dihc-sofienne-lassoued/gpc --ignore-scripts
     - gpc releases upload app/build/outputs/bundle/release/app-release.aab --track internal
   only:
     - tags

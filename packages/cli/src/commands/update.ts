@@ -1,3 +1,4 @@
+
 import type { Command } from "commander";
 import {
   checkForUpdate,
@@ -174,7 +175,7 @@ export function registerUpdateCommand(program: Command): void {
             exitCode: 1,
             suggestion:
               "Update manually:\n" +
-              "  npm:      npm install -g @gpc-cli/cli@latest\n" +
+              "  npm:      npm install -g @dihc-sofienne-lassoued/gpc@latest\n" +
               "  Homebrew: brew upgrade yasserstudio/tap/gpc\n" +
               "  Binary:   https://github.com/yasserstudio/gpc/releases/latest",
           });

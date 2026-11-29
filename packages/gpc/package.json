@@ -1,0 +1,104 @@
+{
+  "name": "@dihc-sofienne-lassoued/gpc",
+  "version": "0.9.93",
+  "description": "Google Play Console toolkit — unified CLI and Node.js API",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "gpc": "./dist/cli/bin.js"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./api": {
+      "import": {
+        "types": "./dist/api/index.d.ts",
+        "default": "./dist/api/index.js"
+      },
+      "require": {
+        "types": "./dist/api/index.d.cts",
+        "default": "./dist/api/index.cjs"
+      }
+    },
+    "./auth": {
+      "import": {
+        "types": "./dist/auth/index.d.ts",
+        "default": "./dist/auth/index.js"
+      },
+      "require": {
+        "types": "./dist/auth/index.d.cts",
+        "default": "./dist/auth/index.cjs"
+      }
+    },
+    "./config": {
+      "import": {
+        "types": "./dist/config/index.d.ts",
+        "default": "./dist/config/index.js"
+      },
+      "require": {
+        "types": "./dist/config/index.d.cts",
+        "default": "./dist/config/index.cjs"
+      }
+    },
+    "./core": {
+      "import": {
+        "types": "./dist/core/index.d.ts",
+        "default": "./dist/core/index.js"
+      },
+      "require": {
+        "types": "./dist/core/index.d.cts",
+        "default": "./dist/core/index.cjs"
+      }
+    },
+    "./plugin-sdk": {
+      "import": {
+        "types": "./dist/plugin-sdk/index.d.ts",
+        "default": "./dist/plugin-sdk/index.js"
+      },
+      "require": {
+        "types": "./dist/plugin-sdk/index.d.cts",
+        "default": "./dist/plugin-sdk/index.cjs"
+      }
+    },
+    "./plugin-ci": {
+      "import": {
+        "types": "./dist/plugin-ci/index.d.ts",
+        "default": "./dist/plugin-ci/index.js"
+      },
+      "require": {
+        "types": "./dist/plugin-ci/index.d.cts",
+        "default": "./dist/plugin-ci/index.cjs"
+      }
+    },
+    "./cli": {
+      "types": "./dist/cli/index.d.ts",
+      "import": "./dist/cli/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.0",
+    "@ai-sdk/google": "^3.0.0",
+    "@ai-sdk/openai": "^3.0.0",
+    "ai": "^6.0.0",
+    "commander": "^14.0.3",
+    "google-auth-library": "^10.9.0",
+    "protobufjs": "^8.6.5",
+    "yauzl": "^3.4.0"
+  },
+  "optionalDependencies": {
+    "undici": "^6.28.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

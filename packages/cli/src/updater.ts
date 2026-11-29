@@ -1,3 +1,4 @@
+
 /**
  * Self-update logic for `gpc update`.
  *
@@ -254,7 +255,7 @@ export async function checkForUpdate(currentVersion: string): Promise<UpdateChec
 
 export async function updateViaNpm(options: { silent?: boolean } = {}): Promise<void> {
   return new Promise((resolve, reject) => {
-    const proc = spawn("npm", ["install", "-g", "@gpc-cli/cli@latest"], {
+    const proc = spawn("npm", ["install", "-g", "@dihc-sofienne-lassoued/gpc@latest"], {
       // In silent (JSON) mode, redirect npm's stdout to stderr so it doesn't
       // pollute the machine-readable JSON that gpc writes to stdout.
       stdio: options.silent ? ["inherit", process.stderr, process.stderr] : "inherit",
@@ -268,7 +269,7 @@ export async function updateViaNpm(options: { silent?: boolean } = {}): Promise<
           Object.assign(new Error(`npm exited with code ${code}`), {
             code: "UPDATE_NPM_FAILED",
             exitCode: 1,
-            suggestion: "Run manually: npm install -g @gpc-cli/cli@latest",
+            suggestion: "Run manually: npm install -g @dihc-sofienne-lassoued/gpc@latest",
           }),
         );
       }

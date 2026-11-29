@@ -49,7 +49,7 @@ const KNOWN_CONFIG_KEYS = new Set([
   "train",
 ]);
 
-const NPM_REGISTRY_URL = "https://registry.npmjs.org/@gpc-cli/cli/latest";
+const NPM_REGISTRY_URL = "https://registry.npmjs.org/@dihc-sofienne-lassoued/gpc/latest";
 const API_HOST = "androidpublisher.googleapis.com";
 const REPORTING_HOST = "playdeveloperreporting.googleapis.com";
 const SA_KEY_ROTATION_DAYS = 90;

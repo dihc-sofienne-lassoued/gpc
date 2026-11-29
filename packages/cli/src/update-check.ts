@@ -15,7 +15,8 @@ interface CacheData {
 
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 const FETCH_TIMEOUT_MS = 3000;
-const REGISTRY_URL = "https://registry.npmjs.org/@gpc-cli/cli/latest";
+const REGISTRY_URL =
+  "https://registry.npmjs.org/@dihc-sofienne-lassoued/gpc/latest";
 
 function getCacheFilePath(): string {
   return join(getCacheDir(), "update-check.json");
@@ -77,7 +78,7 @@ async function fetchLatestVersion(): Promise<string | null> {
 }
 
 /**
- * Check for a newer version of @gpc-cli/cli on npm.
+ * Check for a newer version of @dihc-sofienne-lassoued/gpc on npm.
  * Returns null if the check is skipped or fails.
  */
 export async function checkForUpdate(currentVersion: string): Promise<UpdateCheckResult | null> {

@@ -29,10 +29,12 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@gpc-cli/api": "workspace:*",
     "@dihc-sofienne-lassoued/gpc-auth": "workspace:*",
+    "@gpc-cli/api": "workspace:*",
+    "@gpc-cli/auth": "workspace:@dihc-sofienne-lassoued/gpc-auth@*",
     "@gpc-cli/config": "workspace:*",
     "@gpc-cli/core": "workspace:*",
+    "@gpc-cli/plugin-ci": "workspace:*",
     "@gpc-cli/plugin-sdk": "workspace:*",
     "commander": "^14.0.3"
   },

@@ -1,5 +1,9 @@
+
 import { PluginManager, discoverPlugins } from "@gpc-cli/core";
+import { ciPlugin } from "@gpc-cli/plugin-ci";
 import type { Command } from "commander";
+
+const BUILT_IN_CI_PLUGIN = "@gpc-cli/plugin-ci";
 
 /**
  * Load and initialize all plugins.
@@ -10,7 +14,7 @@ import type { Command } from "commander";
 export async function loadPlugins(): Promise<PluginManager> {
   const manager = new PluginManager();
 
-  // Standalone binary cannot resolve external npm packages at runtime
+  // Standalone binary cannot resolve external npm packages at runtime.
   if (process.env["__GPC_BINARY"] === "1") {
     return manager;
   }
@@ -18,8 +22,20 @@ export async function loadPlugins(): Promise<PluginManager> {
   try {
     const { loadConfig } = await import("@gpc-cli/config");
     const config = await loadConfig();
+    const configuredPlugins = config.plugins ?? [];
+
+    // Load the bundled CI plugin when the legacy config name is present.
+    if (configuredPlugins.includes(BUILT_IN_CI_PLUGIN)) {
+      try {
+        await manager.load(ciPlugin);
+      } catch {
+        // A built-in plugin failure must not block the CLI.
+      }
+    }
+
+    // Keep normal discovery and approval behavior for all other plugins.
     const plugins = await discoverPlugins({
-      configPlugins: config.plugins,
+      configPlugins: configuredPlugins.filter((name) => name !== BUILT_IN_CI_PLUGIN),
       approvedPlugins: config.approvedPlugins,
     });
 
@@ -27,11 +43,11 @@ export async function loadPlugins(): Promise<PluginManager> {
       try {
         await manager.load(plugin);
       } catch {
-        // Skip plugins that fail to load — don't block the CLI
+        // Skip plugins that fail to load — don't block the CLI.
       }
     }
   } catch {
-    // Config loading failure shouldn't block plugin-free commands
+    // Config loading failure shouldn't block plugin-free commands.
   }
 
   return manager;

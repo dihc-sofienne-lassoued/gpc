@@ -16,12 +16,12 @@
 GPC also includes an offline compliance scanner that catches Google Play policy violations before you upload, and a real-time rollout monitor that auto-halts on crash rate spikes.
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@gpc-cli/cli"><img src="https://img.shields.io/npm/v/@gpc-cli/cli?style=for-the-badge&color=00D26A" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@dihc-sofienne-lassoued/gpc"><img src="https://img.shields.io/npm/v/@dihc-sofienne-lassoued/gpc?style=for-the-badge&color=00D26A" alt="npm version"></a>
   <a href="https://github.com/yasserstudio/gpc/stargazers"><img src="https://img.shields.io/github/stars/yasserstudio/gpc?style=for-the-badge" alt="GitHub Stars"></a>
   <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript">
   <img src="https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=node.js" alt="Node.js">
   <img src="https://img.shields.io/badge/Free_to_use-Code_on_GitHub-yellow?style=for-the-badge" alt="Free to use">
-  <a href="https://www.npmjs.com/package/@gpc-cli/cli"><img src="https://img.shields.io/npm/dm/@gpc-cli/cli?style=for-the-badge&color=00BFA5" alt="npm downloads"></a>
+  <a href="https://www.npmjs.com/package/@dihc-sofienne-lassoued/gpc"><img src="https://img.shields.io/npm/dm/@dihc-sofienne-lassoued/gpc?style=for-the-badge&color=00BFA5" alt="npm downloads"></a>
   <a href="https://yasserstudio.github.io/gpc/"><img src="https://img.shields.io/badge/Docs-yasserstudio.github.io%2Fgpc-00D26A?style=for-the-badge" alt="Documentation"></a>
   <img src="https://img.shields.io/badge/Tests-2540_passing-00D26A?style=for-the-badge" alt="Tests">
   <img src="https://img.shields.io/badge/Coverage-90%25+-00BFA5?style=for-the-badge" alt="Coverage">
@@ -35,7 +35,7 @@ GPC also includes an offline compliance scanner that catches Google Play policy 
 
 ```bash
 # npm (includes plugin support)
-npm install -g @gpc-cli/cli
+npm install -g @dihc-sofienne-lassoued/gpc
 
 # Homebrew (macOS/Linux)
 brew install yasserstudio/tap/gpc
@@ -53,7 +53,7 @@ Free to use. No account required beyond your existing Google Play service accoun
 
 ## How to Ship an Android Release from the Terminal
 
-1. **Install GPC** - `npm install -g @gpc-cli/cli` (also available via [Homebrew](https://yasserstudio.github.io/gpc/guide/installation) or standalone binary)
+1. **Install GPC** - `npm install -g @dihc-sofienne-lassoued/gpc` (also available via [Homebrew](https://yasserstudio.github.io/gpc/guide/installation) or standalone binary)
 2. **Set up** - Run `gpc setup` for guided first-time configuration (or `gpc setup --auto` in CI), or authenticate manually: `gpc auth login --service-account path/to/key.json`
 3. **Verify your setup** - `gpc doctor` runs 20+ automated checks on auth, config, and connectivity
 4. **Check app health** - `gpc status` shows releases, vitals, and reviews in one view
@@ -223,7 +223,7 @@ Drop GPC into any pipeline. JSON output, semantic exit codes (0-6), env var conf
 
 ```yaml
 - name: Install GPC
-  run: npm install -g @gpc-cli/cli
+  run: npm install -g @dihc-sofienne-lassoued/gpc
 
 - name: Preflight Compliance Check
   run: gpc preflight app.aab --fail-on error
@@ -245,7 +245,7 @@ Drop GPC into any pipeline. JSON output, semantic exit codes (0-6), env var conf
 deploy:
   image: node:20
   script:
-    - npm install -g @gpc-cli/cli
+    - npm install -g @dihc-sofienne-lassoued/gpc
     - gpc releases upload app.aab --track production --rollout 10
   variables:
     GPC_SERVICE_ACCOUNT: $GPC_SERVICE_ACCOUNT
@@ -286,7 +286,7 @@ GPC is a TypeScript monorepo. Use the CLI from your terminal, or import the pack
 
 | Package                                                                    | Description                                  |
 | -------------------------------------------------------------------------- | -------------------------------------------- |
-| [`@gpc-cli/cli`](https://www.npmjs.com/package/@gpc-cli/cli)               | CLI entry point (the `gpc` command)          |
+| [`@dihc-sofienne-lassoued/gpc`](https://www.npmjs.com/package/@dihc-sofienne-lassoued/gpc)               | CLI entry point (the `gpc` command)          |
 | [`@gpc-cli/core`](https://www.npmjs.com/package/@gpc-cli/core)             | Business logic and command orchestration     |
 | [`@gpc-cli/api`](https://www.npmjs.com/package/@gpc-cli/api)               | Typed Google Play Developer API v3 client    |
 | [`@gpc-cli/auth`](https://www.npmjs.com/package/@gpc-cli/auth)             | Authentication (service account, OAuth, ADC) |
