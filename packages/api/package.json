@@ -24,7 +24,7 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
-    "@gpc-cli/auth": "workspace:*"
+    "@dihc-sofienne-lassoued/gpc-auth": "workspace:*"
   },
   "homepage": "https://yasserstudio.github.io/gpc/",
   "keywords": [

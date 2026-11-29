@@ -1,5 +1,5 @@
 {
-  "name": "@gpc-cli/auth",
+  "name": "@dihc-sofienne-lassoued/gpc-auth",
   "version": "0.9.17",
   "description": "Google Play API authentication for Node.js. Service account, OAuth 2.0, and Application Default Credentials.",
   "type": "module",
@@ -52,6 +52,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yasserstudio/gpc"
+    "url": "https://github.com/dihc-sofienne-lassoued/gpc.git"
   }
 }

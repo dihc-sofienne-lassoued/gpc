@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@gpc-cli/api": "workspace:*",
-    "@gpc-cli/auth": "workspace:*",
+    "@dihc-sofienne-lassoued/gpc-auth": "workspace:*",
     "@gpc-cli/config": "workspace:*",
     "@gpc-cli/core": "workspace:*",
     "@gpc-cli/plugin-sdk": "workspace:*",
